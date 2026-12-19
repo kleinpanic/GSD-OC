@@ -8,8 +8,8 @@ import { runSubagent, type RunSubagentApi } from "./dispatch/run-subagent.js";
 import { readState } from "./state/read-state.js";
 import { routerMetadataTools } from "./routers/routers.js";
 import { buildWiredRouterTools } from "./routers/route-wire.js";
-import { registerInternalHook, isAgentBootstrapEvent } from "openclaw/plugin-sdk/hook-runtime";
-import { gsdBootstrapHandler, type AgentBootstrapEvent } from "./engage/bootstrap-inject.js";
+import { registerInternalHook } from "openclaw/plugin-sdk/hook-runtime";
+import { gsdBootstrapHandler, isAgentBootstrapEvent } from "./engage/bootstrap-inject.js";
 import { retrieve } from "./retrieval/retrieve.js";
 import { embedAvailable } from "./retrieval/embed.js";
 import { selectPath } from "./orchestrate/select-path.js";
@@ -305,7 +305,7 @@ const entry = definePluginEntry({
     // delivers auto-engage WITHOUT requiring a per-project on-disk AGENTS.md write.
     registerInternalHook("agent:bootstrap", (event) => {
       if (!isAgentBootstrapEvent(event)) return;
-      gsdBootstrapHandler(event as unknown as AgentBootstrapEvent);
+      gsdBootstrapHandler(event);
     });
 
     // Orchestrator tool: code-driven dispatch entry point (ORCH-01 / AGT-02).
