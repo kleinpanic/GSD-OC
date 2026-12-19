@@ -1,18 +1,22 @@
+# Dependabot keeps Actions and npm dependencies current.
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    directory: "/"
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
-    groups:
-      github-actions:
-        patterns: ["*"]
+      interval: weekly
+    commit-message:
+      prefix: ci
+
   - package-ecosystem: npm
-    directory: /
+    directory: "/"
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
+      interval: weekly
+    commit-message:
+      prefix: deps
     groups:
-      npm:
-        patterns: ["*"]
+      dev-dependencies:
+        dependency-type: development
+      production-dependencies:
+        dependency-type: production
