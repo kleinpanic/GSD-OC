@@ -38,9 +38,9 @@
     "openclaw": ">=2026.5.17"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "openclaw": "2026.6.8",
-    "typescript": "^5.9.0"
+    "@types/node": "^26.6.12",
+    "openclaw": "2026.12.12",
+    "typescript": "^7.0.2"
   },
   "license": "MIT"
 }
