@@ -5,6 +5,7 @@ import { join } from "node:path";
 import {
   decideBootstrapInjection,
   gsdBootstrapHandler,
+  isAgentBootstrapEvent,
   type AgentBootstrapContext,
   type WorkspaceBootstrapFile,
 } from "../src/engage/bootstrap-inject.js";
@@ -78,4 +79,16 @@ test("double-invoke on the same bootstrapFiles yields exactly ONE GSD block (WR-
   gsdBootstrapHandler(event); // second pass must be a no-op (already injected)
   const agents = event.context.bootstrapFiles.find((f) => f.name === "AGENTS");
   assert.equal((agents?.content?.match(beginRe) || []).length, 1, "exactly one managed block");
+});
+
+test("isAgentBootstrapEvent accepts only agent:bootstrap events with workspaceDir + bootstrapFiles", () => {
+  const ok = { type: "agent", action: "bootstrap", context: { workspaceDir: codeWS, bootstrapFiles: [] } };
+  assert.equal(isAgentBootstrapEvent(ok), true);
+  assert.equal(isAgentBootstrapEvent({ ...ok, action: "startup" }), false);
+  assert.equal(isAgentBootstrapEvent({ ...ok, type: "gateway" }), false);
+  assert.equal(isAgentBootstrapEvent({ ...ok, context: { workspaceDir: codeWS } }), false);
+  assert.equal(isAgentBootstrapEvent({ ...ok, context: { bootstrapFiles: [] } }), false);
+  assert.equal(isAgentBootstrapEvent({ ...ok, context: null }), false);
+  assert.equal(isAgentBootstrapEvent(null), false);
+  assert.equal(isAgentBootstrapEvent("agent:bootstrap"), false);
 });

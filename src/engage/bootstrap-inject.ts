@@ -33,6 +33,25 @@ export type AgentBootstrapContext = {
 };
 export type AgentBootstrapEvent = { context: AgentBootstrapContext };
 
+/**
+ * Structural guard for the `agent:bootstrap` internal hook event. Mirrors the SDK's former
+ * `isAgentBootstrapEvent` (type "agent", action "bootstrap", string workspaceDir, array
+ * bootstrapFiles), which openclaw 2026.12.x no longer exports from `plugin-sdk/hook-runtime`.
+ * Kept local so the plugin loads on both older and newer openclaw hosts.
+ */
+export function isAgentBootstrapEvent(event: unknown): event is AgentBootstrapEvent {
+  if (event === null || typeof event !== "object") return false;
+  const e = event as { type?: unknown; action?: unknown; context?: unknown };
+  if (e.type !== "agent" || e.action !== "bootstrap") return false;
+  const ctx = e.context as { workspaceDir?: unknown; bootstrapFiles?: unknown } | null | undefined;
+  return (
+    ctx !== null &&
+    typeof ctx === "object" &&
+    typeof ctx.workspaceDir === "string" &&
+    Array.isArray(ctx.bootstrapFiles)
+  );
+}
+
 /** A bootstrap file is the AGENTS persona if named AGENTS or its path ends with AGENTS.md. */
 function isAgentsFile(f: WorkspaceBootstrapFile): boolean {
   return f.name === "AGENTS" || /(^|\/)AGENTS\.md$/i.test(f.path);
