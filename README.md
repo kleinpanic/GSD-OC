@@ -4,6 +4,7 @@
 Turns a coding/big-work prompt into a driven, *enforced* GSD lifecycle — research → map → plan →
 execute → code-review → verify → ship — for **any** OpenClaw agent, **without typing a single `/command`**.
 
+[![CI](https://github.com/kleinpanic/gsd-oc/actions/workflows/ci.yml/badge.svg)](https://github.com/kleinpanic/gsd-oc/actions/workflows/ci.yml)
 ![tests](https://img.shields.io/badge/tests-536%20passing-brightgreen)
 ![node](https://img.shields.io/badge/node-%3E%3D22-blue)
 ![license](https://img.shields.io/badge/license-MIT-blue)
