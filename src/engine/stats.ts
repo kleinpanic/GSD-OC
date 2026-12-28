@@ -43,7 +43,10 @@ function countPlanFiles(phaseDir: string): { plans: number; summaries: number } 
 function phaseDirFor(planningDir: string, num: string): string | null {
   const phasesDir = path.join(planningDir, "phases");
   try {
-    const want = num.padStart(2, "0");
+    // Same normalization as verify.ts/route.ts: a decimal phase ("2.1") must resolve the
+    // zero-padded dir ("02.1-hotfix"), or a populated phase counts as 0 plans/0 summaries.
+    const norm = num.replace(/^0+(?=\d)/, "");
+    const want = norm.replace(/^(\d+)/, (d) => d.padStart(2, "0"));
     for (const d of fs.readdirSync(phasesDir, { withFileTypes: true })) {
       if (d.isDirectory() && (d.name.startsWith(`${want}-`) || d.name.startsWith(`${num}-`))) return path.join(phasesDir, d.name);
     }
