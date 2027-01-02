@@ -87,7 +87,12 @@ export function validateArtifacts(planningDir: string, which: string[] = ["ROADM
 }
 
 function phaseDir(planningDir: string, num: string): string | null {
-  const padded = num.includes(".") ? num : num.padStart(2, "0");
+  // Mirror route.ts's phaseDirFor normalization (strip leading zeros, then re-pad the integer
+  // part): a ROADMAP decimal phase ("2.1") must resolve the zero-padded dir ("02.1-hotfix")
+  // exactly like route() does — otherwise verify() reports a COMPLETE decimal phase as a
+  // missing phase directory while route() already advanced past it.
+  const norm = num.replace(/^0+(?=\d)/, "");
+  const padded = norm.replace(/^(\d+)/, (d) => d.padStart(2, "0"));
   try {
     const dirs = fs.readdirSync(path.join(planningDir, "phases"), { withFileTypes: true });
     const hit = dirs.find((d) => d.isDirectory() && (d.name.startsWith(`${padded}-`) || d.name.startsWith(`${num}-`)));
